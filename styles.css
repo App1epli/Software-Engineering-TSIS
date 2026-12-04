@@ -99,3 +99,6 @@ h1 em { color: var(--muted); font-style: normal; }
 @media (max-width: 430px) { .language-switcher { gap: 0; }.language-button { padding-inline: 7px; }.hero-lede { font-size: 15px; }.hero-meta { gap: 9px; font-size: 8px; }.meta-separator { display: none; }.hero-visual { min-height: 360px; }.profile-card { width: 82%; height: 350px; }.avatar-wrap { height: 195px; }.avatar-halo { width: 190px; height: 190px; }.avatar-wrap img { width: 148px; height: 148px; }.tag-top { top: 25px; right: 1px; }.tag-bottom { bottom: 20px; left: 0; }.section-heading h2, .connect-card h2 { font-size: 41px; }.connect-actions .button { width: 100%; }.footer-note { align-items: flex-start; flex-direction: column; } }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+.art-center { letter-spacing: 0; text-indent: 0; line-height: 1; padding-bottom: 0; }
+.art-center span { display: block; transform: translateY(px); }
