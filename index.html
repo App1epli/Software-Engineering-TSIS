@@ -6,6 +6,7 @@
     <meta name="description" content="Alis — персональный сайт о web development, OOP и проектах." />
     <meta name="theme-color" content="#10120f" />
     <title>Alis — developer / builder</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -29,6 +30,10 @@
             <button class="language-button" data-language="kz" type="button">KZ</button>
             <button class="language-button" data-language="en" type="button">EN</button>
           </div>
+          <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Переключить тему">
+            <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+            <span class="theme-toggle-label" data-i18n="theme.dark">Тёмная</span>
+          </button>
           <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
             <span></span><span></span>
           </button>
@@ -86,8 +91,8 @@
 
         <div class="stack-strip section-frame" aria-label="Технологии и направления">
           <span class="strip-label" data-i18n="stack.label">Сейчас изучаю</span>
-          <div class="stack-items">
-            <span>Angular</span><span>Java</span><span>JavaScript</span><span>OOP</span><span>Web</span>
+            <div class="stack-items">
+            <span><i class="devicon-angularjs-plain" aria-hidden="true"></i> Angular</span><span><i class="devicon-java-plain" aria-hidden="true"></i> Java</span><span><i class="devicon-javascript-plain" aria-hidden="true"></i> JavaScript</span><span>OOP</span><span><i class="devicon-html5-plain" aria-hidden="true"></i> Web</span>
           </div>
         </div>
 
@@ -110,7 +115,7 @@
               <div class="card-icon">✳</div>
               <h3 data-i18n="about.cardTwoTitle">Инструменты</h3>
               <p data-i18n="about.cardTwoText">Angular, Java и JavaScript — практический стек из открытого профиля, который превращает идеи в интерфейсы и рабочую логику.</p>
-              <div class="tag-list"><span>Angular</span><span>Java</span><span>JS</span></div>
+              <div class="tag-list"><span><i class="devicon-angularjs-plain" aria-hidden="true"></i> Angular</span><span><i class="devicon-java-plain" aria-hidden="true"></i> Java</span><span><i class="devicon-javascript-plain" aria-hidden="true"></i> JS</span><span><i class="devicon-python-plain" aria-hidden="true"></i> Python</span><span><i class="devicon-docker-plain" aria-hidden="true"></i> Docker</span><span><i class="devicon-git-plain" aria-hidden="true"></i> Git</span><span><i class="devicon-github-original" aria-hidden="true"></i> GitHub</span><span><i class="devicon-gitlab-plain" aria-hidden="true"></i> GitLab</span></div>
             </article>
             <article class="info-card reveal reveal-delay">
               <span class="card-number">03</span>
@@ -131,7 +136,14 @@
             <a class="text-link" href="https://github.com/App1epli?tab=repositories" target="_blank" rel="noreferrer"><span data-i18n="work.all">Все репозитории</span><span>↗</span></a>
           </div>
 
-          <div class="project-feature reveal">
+          <div class="project-filters reveal reveal-delay-short" role="group" aria-label="Фильтр проектов">
+            <button class="project-filter is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="work.filterAll">Все</button>
+            <button class="project-filter" type="button" data-filter="web" aria-pressed="false" data-i18n="work.filterWeb">Web &amp; APIs</button>
+            <button class="project-filter" type="button" data-filter="infra" aria-pressed="false" data-i18n="work.filterInfra">DevOps &amp; базы</button>
+            <button class="project-filter" type="button" data-filter="personal" aria-pressed="false" data-i18n="work.filterPersonal">Личные</button>
+          </div>
+
+          <div class="project-feature reveal" data-project-category="web">
             <div class="project-art" aria-hidden="true">
               <div class="scan-line"></div>
               <div class="art-grid"></div>
@@ -139,13 +151,14 @@
               <div class="art-orbit art-orbit-small"></div>
               <div class="art-label art-label-one">STUDENT</div>
               <div class="art-label art-label-two">MARKETPLACE</div>
-              <div class="art-center">S</div>
+              <div class="art-center"><span>S</span></div>
             </div>
             <div class="project-copy">
               <div class="project-topline"><span class="project-index" data-i18n="work.featureMeta">01 / КОМАНДНЫЙ ПРОЕКТ</span><span class="project-year">2026</span></div>
               <h3>Student Marketplace</h3>
               <p data-i18n="work.featureText">Командное full-stack приложение для студентов: объявления, поиск, бронирование, сообщения и демонстрационный checkout без реальных платежей.</p>
-              <div class="project-tags"><span>PYTHON</span><span>FLASK</span><span>POSTGRESQL</span></div>
+              <span class="tools-label" data-i18n="work.toolsLabel">Инструменты</span>
+              <div class="project-tags"><span><i class="devicon-python-plain" aria-hidden="true"></i> PYTHON</span><span><i class="devicon-flask-original" aria-hidden="true"></i> FLASK</span><span><i class="devicon-postgresql-plain" aria-hidden="true"></i> POSTGRESQL</span><span><i class="devicon-docker-plain" aria-hidden="true"></i> DOCKER</span><span><i class="devicon-githubactions-plain" aria-hidden="true"></i> GITHUB ACTIONS</span></div>
               <div class="project-actions">
                 <a class="button button-dark" href="https://student-marketplace-roan.vercel.app" target="_blank" rel="noreferrer"><span data-i18n="work.openDemo">Открыть demo</span><span class="button-arrow">↗</span></a>
                 <a class="text-link project-repo-link" href="https://github.com/App1epli/Student-Marketplace" target="_blank" rel="noreferrer"><span data-i18n="work.openRepository">GitHub repo</span><span>↗</span></a>
@@ -154,46 +167,52 @@
           </div>
 
           <div class="projects-grid">
-            <a class="project-card reveal reveal-delay-short" href="https://github.com/mbpack-et/Web-Dev-project" target="_blank" rel="noreferrer">
+            <a class="project-card reveal reveal-delay-short" data-project-category="web" href="https://github.com/mbpack-et/Web-Dev-project" target="_blank" rel="noreferrer">
               <div class="project-card-top"><span class="project-card-index">02</span><span class="project-card-type" data-i18n="work.teamProject">КОМАНДНЫЙ ПРОЕКТ</span></div>
               <div class="project-card-symbol">M</div>
               <h3>MangaBase</h3>
               <p data-i18n="work.mangaText">Full-stack каталог манги с Angular, Django REST Framework, JWT-аутентификацией, рейтингами и личными списками.</p>
+              <div class="project-tools"><span><i class="devicon-angularjs-plain" aria-hidden="true"></i> ANGULAR</span><span><i class="devicon-typescript-plain" aria-hidden="true"></i> TYPESCRIPT</span><span><i class="devicon-django-plain" aria-hidden="true"></i> DJANGO</span><span>DRF</span><span>JWT</span></div>
               <div class="project-card-footer"><span>ANGULAR · DJANGO</span><span>↗</span></div>
             </a>
-            <a class="project-card project-card-lime reveal" href="https://gitlab.com/tynyshtyk-alis-group/devops" target="_blank" rel="noreferrer">
+            <a class="project-card project-card-lime reveal" data-project-category="infra" href="https://gitlab.com/tynyshtyk-alis-group/devops" target="_blank" rel="noreferrer">
               <div class="project-card-top"><span class="project-card-index">03</span><span class="project-card-type">GITLAB</span></div>
               <div class="project-card-symbol">D</div>
               <h3>DevOps</h3>
               <p data-i18n="work.devopsText">Командный репозиторий для практики DevOps-подходов и инженерной инфраструктуры.</p>
+              <div class="project-tools"><span><i class="devicon-docker-plain" aria-hidden="true"></i> DOCKER</span><span><i class="devicon-gitlab-plain" aria-hidden="true"></i> GITLAB CI/CD</span><span><i class="devicon-linux-plain" aria-hidden="true"></i> LINUX</span><span>YAML</span></div>
               <div class="project-card-footer"><span>DEVOPS · TEAM</span><span>↗</span></div>
             </a>
-            <a class="project-card reveal reveal-delay-short" href="https://gitlab.com/tynyshtyk-alis-group/sharding-postgresql" target="_blank" rel="noreferrer">
+            <a class="project-card reveal reveal-delay-short" data-project-category="infra" href="https://gitlab.com/tynyshtyk-alis-group/sharding-postgresql" target="_blank" rel="noreferrer">
               <div class="project-card-top"><span class="project-card-index">04</span><span class="project-card-type">GITLAB</span></div>
               <div class="project-card-symbol">P</div>
               <h3>PostgreSQL Sharding</h3>
               <p data-i18n="work.shardingText">Практика с архитектурой распределённых данных и масштабированием PostgreSQL.</p>
+              <div class="project-tools"><span><i class="devicon-postgresql-plain" aria-hidden="true"></i> POSTGRESQL</span><span>SQL</span><span><i class="devicon-docker-plain" aria-hidden="true"></i> DOCKER</span><span>SHARDING</span></div>
               <div class="project-card-footer"><span>POSTGRESQL</span><span>↗</span></div>
             </a>
-            <a class="project-card reveal" href="https://gitlab.com/App1epli/sql-and-migrations" target="_blank" rel="noreferrer">
+            <a class="project-card reveal" data-project-category="infra" href="https://gitlab.com/App1epli/sql-and-migrations" target="_blank" rel="noreferrer">
               <div class="project-card-top"><span class="project-card-index">05</span><span class="project-card-type">GITLAB</span></div>
               <div class="project-card-symbol">Σ</div>
               <h3>SQL &amp; Migrations</h3>
               <p data-i18n="work.sqlText">Репозиторий с практикой SQL, схем данных и миграций базы данных.</p>
+              <div class="project-tools"><span>SQL</span><span><i class="devicon-postgresql-plain" aria-hidden="true"></i> POSTGRESQL</span><span>MIGRATIONS</span><span>DATABASE</span></div>
               <div class="project-card-footer"><span>SQL · DATABASE</span><span>↗</span></div>
             </a>
-            <a class="project-card reveal reveal-delay-short" href="https://gitlab.com/App1epli/ansible" target="_blank" rel="noreferrer">
+            <a class="project-card reveal reveal-delay-short" data-project-category="infra" href="https://gitlab.com/App1epli/ansible" target="_blank" rel="noreferrer">
               <div class="project-card-top"><span class="project-card-index">06</span><span class="project-card-type">GITLAB</span></div>
               <div class="project-card-symbol">A</div>
               <h3>Ansible</h3>
               <p data-i18n="work.ansibleText">Практика автоматизации конфигурации и повторяемых инженерных задач.</p>
+              <div class="project-tools"><span><i class="devicon-ansible-plain" aria-hidden="true"></i> ANSIBLE</span><span>YAML</span><span><i class="devicon-linux-plain" aria-hidden="true"></i> LINUX</span><span>AUTOMATION</span></div>
               <div class="project-card-footer"><span>AUTOMATION</span><span>↗</span></div>
             </a>
-            <a class="project-card project-card-personal reveal" href="https://github.com/App1epli?tab=repositories" target="_blank" rel="noreferrer">
+            <a class="project-card project-card-personal reveal" data-project-category="personal" href="https://github.com/App1epli?tab=repositories" target="_blank" rel="noreferrer">
               <div class="project-card-top"><span class="project-card-index">07</span><span class="project-card-type" data-i18n="work.personalProject">ЛИЧНЫЙ ПРОЕКТ</span></div>
               <div class="project-card-symbol">↗</div>
               <h3>GitHub Dynamic Application</h3>
               <p data-i18n="work.dynamicText">Личный проект вокруг GitHub: отдельная песочница для динамического интерфейса и экспериментов с профилем.</p>
+              <div class="project-tools"><span><i class="devicon-html5-plain" aria-hidden="true"></i> HTML</span><span><i class="devicon-css3-plain" aria-hidden="true"></i> CSS</span><span><i class="devicon-javascript-plain" aria-hidden="true"></i> JAVASCRIPT</span><span><i class="devicon-github-original" aria-hidden="true"></i> GITHUB API</span></div>
               <div class="project-card-footer"><span>GITHUB · PERSONAL</span><span>↗</span></div>
             </a>
           </div>
